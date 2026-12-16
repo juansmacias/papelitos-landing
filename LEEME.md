@@ -9,8 +9,8 @@ og-image.png (1200x630 para compartir), icon-192.png, robots.txt y sitemap.xml.
 
 - URL del juego: ya puesta, https://papelitos.tail5f8075.ts.net/ (todos los botones)
 - Dominio de la landing: ya cambiado a https://papelitos.estudiomatsu.com/ (archivo CNAME incluido)
-- https://www.linkedin.com/in/TU-PERFIL -> LinkedIn
-- https://wa.me/57XXXXXXXXXX            -> WhatsApp (57 + número, sin espacios)
+- LinkedIn: ya puesto, https://www.linkedin.com/in/juansmacias
+- WhatsApp: ya puesto, https://wa.me/573162388002
 
 ## Notas
 
