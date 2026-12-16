@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://papelitos.example.com/sitemap.xml
