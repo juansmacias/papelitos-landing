@@ -7,7 +7,7 @@ og-image.png (1200x630 para compartir), icon-192.png, robots.txt y sitemap.xml.
 
 ## Cambiar antes de publicar (buscar y reemplazar)
 
-- https://jugar.papelitos.example.com/  -> URL real del juego (todos los botones)
+- URL del juego: ya puesta, https://papelitos.tail5f8075.ts.net/ (todos los botones)
 - Dominio de la landing: ya cambiado a https://papelitos.estudiomatsu.com/ (archivo CNAME incluido)
 - https://www.linkedin.com/in/TU-PERFIL -> LinkedIn
 - https://wa.me/57XXXXXXXXXX            -> WhatsApp (57 + número, sin espacios)

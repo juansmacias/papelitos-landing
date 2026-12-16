@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Landing de Papelitos, un juego de adivinar con mímica para jugar en familia desde el celular. Página de presentación con efectos de paralaje, papelitos de colores animados, una simulación de un turno, las secciones Salas y Modo Parche, precios con prueba gratis y preguntas frecuentes. Estilo pastel divertido, parecido a una página de producto de una app.">
 <!--
   PENDIENTES (cambiar antes de publicar):
-  1. URL del juego: https://jugar.papelitos.example.com/  (todos los botones de jugar)
+  1. URL del juego: https://papelitos.tail5f8075.ts.net/  (todos los botones de jugar, ya puesta)
   2. URL de esta landing: https://papelitos.estudiomatsu.com/  (canonical, og:url, og:image, JSON-LD)
   3. LinkedIn: https://www.linkedin.com/in/TU-PERFIL
   4. WhatsApp: https://wa.me/57XXXXXXXXXX
@@ -36,7 +36,7 @@
 {"@context":"https://schema.org","@graph":[
 {"@type":"Organization","@id":"https://papelitos.estudiomatsu.com/#org","name":"Juegos Matsu","url":"https://papelitos.estudiomatsu.com/","address":{"@type":"PostalAddress","addressLocality":"Bogotá","addressCountry":"CO"},"sameAs":["https://www.linkedin.com/in/TU-PERFIL"]},
 {"@type":"WebSite","@id":"https://papelitos.estudiomatsu.com/#web","url":"https://papelitos.estudiomatsu.com/","name":"Papelitos","inLanguage":"es-CO","publisher":{"@id":"https://papelitos.estudiomatsu.com/#org"}},
-{"@type":["VideoGame","WebApplication"],"name":"Papelitos","url":"https://jugar.papelitos.example.com/","description":"Juego de adivinar en tres rondas (hablar, una palabra y mímica) para 4 a 12 personas en equipos, o de 1 a 4 en Modo Parche con papelitos escritos por IA.","inLanguage":"es","genre":["Juego de fiesta","Mímica","Juego familiar"],"applicationCategory":"GameApplication","operatingSystem":"Web, Android, iOS","playMode":"MultiPlayer","numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":12},"publisher":{"@id":"https://papelitos.estudiomatsu.com/#org"},
+{"@type":["VideoGame","WebApplication"],"name":"Papelitos","url":"https://papelitos.tail5f8075.ts.net/","description":"Juego de adivinar en tres rondas (hablar, una palabra y mímica) para 4 a 12 personas en equipos, o de 1 a 4 en Modo Parche con papelitos escritos por IA.","inLanguage":"es","genre":["Juego de fiesta","Mímica","Juego familiar"],"applicationCategory":"GameApplication","operatingSystem":"Web, Android, iOS","playMode":"MultiPlayer","numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":12},"publisher":{"@id":"https://papelitos.estudiomatsu.com/#org"},
 "offers":[
 {"@type":"Offer","name":"Clásico","price":"0","priceCurrency":"COP"},
 {"@type":"Offer","name":"Pase de una noche","price":"5900","priceCurrency":"COP"},
@@ -47,18 +47,13 @@
 {"@type":"Question","name":"¿Cuántas personas pueden jugar?","acceptedAnswer":{"@type":"Answer","text":"En Salas, de 4 a 12 personas en 2 a 4 equipos. En Modo Parche, de 1 a 4 personas."}},
 {"@type":"Question","name":"¿Necesito un televisor?","acceptedAnswer":{"@type":"Answer","text":"No. Basta un celular. La tele, una tablet u otro celular se pueden unir como pantalla auxiliar para ver el tiempo y el marcador."}},
 {"@type":"Question","name":"¿Alguien puede ver los papelitos antes de tiempo?","acceptedAnswer":{"@type":"Answer","text":"No. Al guardar, el papelito se esconde. Solo lo ve quien actúa cuando le toca, y las pantallas auxiliares nunca reciben el texto."}},
-{"@type":"Question","name":"¿Es gratis de verdad?","acceptedAnswer":{"@type":"Answer","text":"Sí. El modo clásico con salas es gratis. El pase de anfitrión es opcional: suma papelitos escritos por IA y paquetes temáticos."}},
-{"@type":"Question","name":"¿Sirve para la novena?","acceptedAnswer":{"@type":"Answer","text":"Claro. El paquete de Navidad es gratis y el de Novenas viene con el pase de anfitrión."}}]}
+{"@type":"Question","name":"¿Es gratis de verdad?","acceptedAnswer":{"@type":"Answer","text":"Sí. Jugar en salas con papelitos escritos por ustedes es gratis. El pase de anfitrión es opcional: suma el Modo Parche, con papelitos escritos por IA, y los paquetes temáticos."}},
+{"@type":"Question","name":"¿Sirve para la novena?","acceptedAnswer":{"@type":"Answer","text":"Claro. Los paquetes de Navidad y Novenas vienen con el pase de anfitrión."}}]}
 ]}
 </script>
 <style>
 @font-face{font-family:"Bagel Fat One";src:url(fonts/bagel-fat-one-latin.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Nunito";src:url(fonts/nunito-latin.woff2) format("woff2");font-weight:600 800;font-display:swap}
-@property --t{syntax:"<integer>";inherits:true;initial-value:30}
-@property --p{syntax:"<number>";inherits:true;initial-value:1}
-@property --s{syntax:"<integer>";inherits:true;initial-value:0}
-@property --m{syntax:"<integer>";inherits:true;initial-value:12}
-@property --rc{syntax:"<color>";inherits:true;initial-value:#2b2250}
 
 :root{--ink:#2b2250;--crema:#fff6e5;--papel:#fffdf7;--rosa:#ff9ec4;--durazno:#ffc59b;--menta:#9be8c8;--lavanda:#c9b6ff;--celeste:#a8d8ff;--limon:#fff06a;--alerta:#ff8fa3;--alerta2:#ff4f70;--verde:#2bb673;
 --fd:"Bagel Fat One","Lilita One",cursive;--fb:"Nunito","Nunito Sans",system-ui,sans-serif;color-scheme:light}
@@ -145,27 +140,29 @@ img,svg{display:block;max-width:100%}
 .mini li{display:flex;gap:14px;align-items:center;font-weight:800}
 .mini b{flex:none;font:400 20px/1 var(--fd);padding:10px 16px;border:3px solid var(--ink);border-radius:14px;background:var(--c);box-shadow:0 4px 0 var(--ink);min-width:118px;text-align:center}
 .phone{--bg2:var(--durazno);position:relative;justify-self:center;width:min(340px,100%);aspect-ratio:9/18.5;background:var(--ink);border-radius:46px;padding:12px;box-shadow:14px 16px 0 rgba(43,34,80,.25)}
-.scr{position:relative;height:100%;background:var(--bg2);border-radius:36px;overflow:hidden;padding:24px 18px 18px;display:flex;flex-direction:column;gap:14px;animation:clock 15s linear infinite,score 15s step-end infinite,alert 15s step-end infinite}
+.scr{position:relative;height:100%;background:var(--bg2);border-radius:36px;overflow:hidden;padding:24px 18px 18px;display:flex;flex-direction:column;gap:14px}
 .scr::before{content:"";position:absolute;top:8px;left:50%;translate:-50%;width:84px;height:20px;border-radius:12px;background:var(--ink)}
 .top{display:flex;justify-content:space-between;gap:6px;margin-top:10px}
 .top .pill{font-size:13px;padding:4px 9px;border-width:2px}
 .meta{display:flex;gap:16px;align-items:center}
-.ring{flex:none;width:104px;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--rc) calc(var(--p)*360deg),var(--papel) 0);display:grid;place-items:center}
-.ring span{width:76%;aspect-ratio:1;border-radius:50%;background:var(--bg2);display:grid;place-items:center;font:400 26px/1 var(--fd)}
-.ring span::after{counter-reset:t var(--t);content:"0:" counter(t,decimal-leading-zero)}
+.ring{position:relative;flex:none;width:104px;aspect-ratio:1;display:grid;place-items:center;font:400 26px/1 var(--fd)}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;rotate:-90deg}
+.trk,.arc{fill:none;stroke-width:12}.trk{stroke:var(--papel)}
+.arc{stroke:var(--ink);stroke-dasharray:276.5;stroke-dashoffset:0;animation:arc 30s linear infinite,arcc 30s step-end infinite}
+.win{display:inline-block;height:1em;line-height:1;overflow:hidden;vertical-align:bottom}
+.roll{display:block;animation:roll 30s infinite}.roll>b{display:block;height:1em;font-weight:inherit}
+.deck .roll,.big .roll{animation:dk 30s step-end infinite}.big .roll{animation-name:sc}
 .meta small{display:block;font-weight:800;font-size:13px}
-.big{font:400 52px/1 var(--fd)}.big::after{counter-reset:s var(--s);content:counter(s)}
-.deck::after{counter-reset:m var(--m);content:"quedan " counter(m) " en el mazo"}
+.big{display:block;font:400 52px/1 var(--fd)}
 .cards{position:relative;flex:1;display:grid;place-items:center}
-.w{position:absolute;inset:12% 2%;display:grid;place-items:center;background:var(--papel);border:3px solid var(--ink);border-radius:14px 20px 12px 18px;box-shadow:6px 8px 0 var(--ink);font:400 clamp(26px,8vw,36px)/1.05 var(--fd);text-align:center;padding:10px;opacity:0;animation:card 15s linear infinite both}
-.w:nth-child(2){animation-delay:2.64s}.w:nth-child(3){animation-delay:5.28s}.w:nth-child(4){animation-delay:7.92s}.w:nth-child(5){animation-delay:10.56s;animation-name:cardx}
-.ok{display:block;text-align:center;min-height:64px;padding-top:14px;background:var(--menta);border:3px solid var(--ink);border-radius:20px;box-shadow:0 6px 0 var(--ink);font:400 30px/1 var(--fd);animation:press 15s linear infinite}
+.w{position:absolute;inset:12% 2%;display:grid;place-items:center;background:var(--papel);border:3px solid var(--ink);border-radius:14px 20px 12px 18px;box-shadow:6px 8px 0 var(--ink);font:400 clamp(26px,8vw,36px)/1.05 var(--fd);text-align:center;padding:10px;opacity:0;animation:card 30s linear infinite both}
+.w:nth-child(2){animation-delay:5.28s}.w:nth-child(3){animation-delay:10.56s}.w:nth-child(4){animation-delay:15.84s}.w:nth-child(5){animation-delay:21.12s;animation-name:cardx}
+.ok{display:block;text-align:center;min-height:64px;padding-top:14px;background:var(--menta);border:3px solid var(--ink);border-radius:20px;box-shadow:0 6px 0 var(--ink);font:400 30px/1 var(--fd);animation:press 30s linear infinite}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .row2 span{text-align:center;padding:10px;border:3px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink);font:400 19px/1 var(--fd);background:var(--limon)}
 .row2 span+span{background:var(--lavanda)}
-.fin{position:absolute;inset:0;display:grid;place-items:center;background:var(--rosa);opacity:0;animation:fin 15s linear infinite;z-index:3}
+.fin{position:absolute;inset:0;display:grid;place-items:center;background:var(--rosa);opacity:0;animation:fin 30s linear infinite;z-index:3}
 .fin b{font:400 38px/1.05 var(--fd);text-align:center;rotate:-4deg;text-shadow:3px 3px 0 var(--limon)}
-.ff{position:absolute;right:-10px;top:30px;z-index:4;rotate:8deg;background:var(--limon);font-size:13px}
 
 /* Salas */
 .salas{--bg:var(--celeste);overflow-x:clip}
@@ -175,10 +172,11 @@ img,svg{display:block;max-width:100%}
 .feat h3{font-size:22px;margin-bottom:6px}
 .feat p{margin:0;font-size:16px}
 .tv{position:relative;background:var(--ink);border-radius:26px;padding:12px;box-shadow:12px 14px 0 rgba(43,34,80,.25);rotate:2deg}
-.tv .in{background:var(--durazno);border-radius:16px;padding:18px 20px;display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:center;animation:clock 15s linear infinite,alert 15s step-end infinite}
+.tv .in{background:var(--durazno);border-radius:16px;padding:18px 20px;display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:center}
 .tv .tm{font:400 clamp(56px,9vw,96px)/1 var(--fd);text-shadow:4px 4px 0 var(--limon)}
-.tv .tm::after{counter-reset:t var(--t);content:"0:" counter(t,decimal-leading-zero)}
-.tv .bar{height:16px;border:3px solid var(--ink);border-radius:999px;background:linear-gradient(90deg,var(--rc) calc(var(--p)*100%),var(--papel) 0);margin-top:10px}
+.tv .tm .win{height:1.1em;padding-right:.08em}.tv .tm .roll>b{height:1.1em}.tv .tm .roll{animation-name:rolltv}
+.tv .bar{height:16px;border:3px solid var(--ink);border-radius:999px;background:var(--papel);margin-top:10px;overflow:hidden}
+.tv .bar i{display:block;height:100%;background:var(--ink);transform-origin:left;animation:barw 30s linear infinite,barc 30s step-end infinite}
 .tv small{font-weight:800;display:block}
 .sc{display:grid;gap:8px}
 .sc div{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border:3px solid var(--ink);border-radius:14px;background:var(--c);font:400 22px/1 var(--fd)}
@@ -296,9 +294,14 @@ footer a:hover{text-decoration:underline;text-decoration-thickness:3px;text-unde
 @keyframes armL{from{rotate:-30deg}to{rotate:70deg}}
 @keyframes armR{from{rotate:30deg}to{rotate:-70deg}}
 @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-6px)}}
-@keyframes clock{0%{--t:30;--p:1}88%,100%{--t:0;--p:0}}
-@keyframes score{0%{--s:0;--m:12}17.6%{--s:1;--m:11}35.2%{--s:2;--m:10}52.8%{--s:3;--m:9}70.4%{--s:4;--m:8}88%{--s:4;--m:9}}
-@keyframes alert{0%{--rc:#2b2250}58.7%{--rc:#ff4f70}}
+@keyframes roll{0%{transform:translateY(0);animation-timing-function:steps(30,end)}88%,100%{transform:translateY(-30em)}}
+@keyframes rolltv{0%{transform:translateY(0);animation-timing-function:steps(30,end)}88%,100%{transform:translateY(-33em)}}
+@keyframes sc{0%{transform:translateY(0)}17.6%{transform:translateY(-1em)}35.2%{transform:translateY(-2em)}52.8%{transform:translateY(-3em)}70.4%,100%{transform:translateY(-4em)}}
+@keyframes dk{0%{transform:translateY(0)}17.6%{transform:translateY(-1em)}35.2%{transform:translateY(-2em)}52.8%{transform:translateY(-3em)}70.4%{transform:translateY(-4em)}88%,100%{transform:translateY(-5em)}}
+@keyframes arc{0%{stroke-dashoffset:0}88%,100%{stroke-dashoffset:276.5}}
+@keyframes arcc{0%{stroke:#2b2250}58.7%,100%{stroke:#ff4f70}}
+@keyframes barw{0%{transform:scaleX(1)}88%,100%{transform:scaleX(0)}}
+@keyframes barc{0%{background:#2b2250}58.7%,100%{background:#ff4f70}}
 @keyframes card{0%{opacity:0;transform:translateY(50px) scale(.85) rotate(-8deg)}2.5%,15.6%{opacity:1;transform:rotate(-2deg)}17.6%,100%{opacity:0;transform:translate(40px,-150%) rotate(16deg)}}
 @keyframes cardx{0%{opacity:0;transform:translateY(50px) scale(.85) rotate(-8deg)}2.5%,15.6%{opacity:1;transform:rotate(-2deg)}17.6%,100%{opacity:0;transform:translateY(120%) scale(.8) rotate(-10deg)}}
 @keyframes press{0%,15.6%,18.4%,33.2%,36%,50.8%,53.6%,68.4%,71.2%,100%{transform:none;box-shadow:0 6px 0 #2b2250}16.6%,34.2%,51.8%,69.4%{transform:translateY(6px);box-shadow:0 0 0 #2b2250;background:#2bb673}}
@@ -344,7 +347,7 @@ footer a:hover{text-decoration:underline;text-decoration-thickness:3px;text-unde
       <li><a href="#precios">Precios</a></li>
       <li><a href="#preguntas">Preguntas</a></li>
     </ul>
-    <a class="btn sm" href="https://jugar.papelitos.example.com/">Jugar gratis</a>
+    <a class="btn sm" href="https://papelitos.tail5f8075.ts.net/">Jugar gratis</a>
   </nav>
 </header>
 
@@ -357,7 +360,7 @@ footer a:hover{text-decoration:underline;text-decoration-thickness:3px;text-unde
       <h1 id="h1"><span class="logo">Papelitos</span><span class="hsub">el juego de adivinar con mímica, en tu celular</span></h1>
       <p class="lead">Adivina con tu equipo: hablando, con una palabra y, al final, en pura mímica. Un celular lleva el juego y la tele pone el marcador.</p>
       <div class="ctas">
-        <a class="btn" href="https://jugar.papelitos.example.com/">¡Jugar gratis ahora!</a>
+        <a class="btn" href="https://papelitos.tail5f8075.ts.net/">¡Jugar gratis ahora!</a>
         <a class="btn o" href="#demo">Ver un turno</a>
       </div>
       <div class="rondas" aria-label="Las tres rondas">
@@ -428,15 +431,14 @@ footer a:hover{text-decoration:underline;text-decoration-thickness:3px;text-unde
         <li><b style="--c:var(--limon)">Pasar</b> El papelito vuelve al fondo del mazo.</li>
         <li><b style="--c:var(--lavanda)">Deshacer</b> Por si alguien se emocionó antes de tiempo.</li>
       </ul>
-      <a class="btn" href="https://jugar.papelitos.example.com/">Probar un turno</a>
+      <a class="btn" href="https://papelitos.tail5f8075.ts.net/">Probar un turno</a>
     </div>
     <div class="phone rv" role="img" aria-label="Simulación de un turno de Papelitos: el reloj corre, aparecen papelitos con nombres y el marcador sube con cada acierto">
-      <span class="pill ff">Demo en cámara rápida</span>
       <div class="scr" aria-hidden="true">
         <div class="top"><span class="pill">Ronda 1 · Hablar</span><span class="pill">Mango · actúa Sofi</span></div>
         <div class="meta">
-          <div class="ring"><span></span></div>
-          <div><small>Este turno</small><div class="big"></div><small class="deck"></small></div>
+          <div class="ring"><svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="44"/><circle class="arc" cx="50" cy="50" r="44"/></svg><span class="win"><span class="roll"><b>0:30</b><b>0:29</b><b>0:28</b><b>0:27</b><b>0:26</b><b>0:25</b><b>0:24</b><b>0:23</b><b>0:22</b><b>0:21</b><b>0:20</b><b>0:19</b><b>0:18</b><b>0:17</b><b>0:16</b><b>0:15</b><b>0:14</b><b>0:13</b><b>0:12</b><b>0:11</b><b>0:10</b><b>0:09</b><b>0:08</b><b>0:07</b><b>0:06</b><b>0:05</b><b>0:04</b><b>0:03</b><b>0:02</b><b>0:01</b><b>0:00</b></span></span></div>
+          <div><small>Este turno</small><span class="big"><span class="win"><span class="roll"><b>0</b><b>1</b><b>2</b><b>3</b><b>4</b></span></span></span><small class="deck">quedan <span class="win"><span class="roll"><b>12</b><b>11</b><b>10</b><b>9</b><b>8</b><b>9</b></span></span> en el mazo</small></div>
         </div>
         <div class="cards">
           <div class="w">Lady Gaga</div><div class="w">tamal</div><div class="w">James Rodríguez</div><div class="w">espíritu</div><div class="w">Shakira</div>
@@ -466,7 +468,7 @@ footer a:hover{text-decoration:underline;text-decoration-thickness:3px;text-unde
       <div class="illo" aria-hidden="true">
         <div class="tv px" style="--v:40">
           <div class="in">
-            <div><small>Ronda 3 · Mímica</small><div class="tm"></div><div class="bar"></div><small style="margin-top:8px">quedan 9 en el mazo</small></div>
+            <div><small>Ronda 3 · Mímica</small><div class="tm"><span class="win"><span class="roll"><b>0:45</b><b>0:44</b><b>0:43</b><b>0:42</b><b>0:41</b><b>0:40</b><b>0:39</b><b>0:38</b><b>0:37</b><b>0:36</b><b>0:35</b><b>0:34</b><b>0:33</b><b>0:32</b><b>0:31</b><b>0:30</b><b>0:29</b><b>0:28</b><b>0:27</b><b>0:26</b><b>0:25</b><b>0:24</b><b>0:23</b><b>0:22</b><b>0:21</b><b>0:20</b><b>0:19</b><b>0:18</b><b>0:17</b><b>0:16</b><b>0:15</b></span></span></div><div class="bar"><i></i></div><small style="margin-top:8px">quedan 9 en el mazo</small></div>
             <div class="sc"><div style="--c:var(--durazno);background:var(--limon)">Mango <span>14</span></div><div style="--c:var(--rosa)">Chicle <span>12</span></div><div style="--c:var(--menta)">Menta <span>9</span></div></div>
           </div>
         </div>
@@ -495,7 +497,7 @@ footer a:hover{text-decoration:underline;text-decoration-thickness:3px;text-unde
 <section class="band parche" id="parche" aria-labelledby="h-parche">
   <div class="wrap split">
     <div>
-      <span class="eye">Modo Parche</span>
+      <span class="eye">Modo Parche · con pase</span>
       <h2 class="h2" id="h-parche" style="--sh:var(--papel)">Pocos, pero con ganas</h2>
       <p class="lead">Para 1 a 4 personas. Eligen una categoría y la IA escribe 20 papelitos. Nadie los ve hasta que le toca actuar.</p>
       <ul class="check">
@@ -505,8 +507,8 @@ footer a:hover{text-decoration:underline;text-decoration-thickness:3px;text-unde
         <li>Al final, ranking individual y el mejor turno.</li>
         <li>«Otra con la misma categoría» trae papelitos nuevos, sin repetir.</li>
       </ul>
-      <a class="btn" href="https://jugar.papelitos.example.com/" style="--b:var(--lavanda)">Jugar en parche</a>
-      <p class="nota">Los papelitos escritos por IA vienen con el pase de anfitrión. Sin pase, el parche juega gratis con papelitos de ejemplo.</p>
+      <a class="btn" href="#precios" style="--b:var(--lavanda)">Ver los pases</a>
+      <p class="nota">El Modo Parche viene con el pase de anfitrión, desde $5.900 la noche.</p>
     </div>
     <div class="form rv" aria-hidden="true">
       <label>Categoría</label>
@@ -525,7 +527,7 @@ footer a:hover{text-decoration:underline;text-decoration-thickness:3px;text-unde
   <div class="wrap">
     <span class="eye">Precios</span>
     <h2 class="h2" id="h-precios" style="--sh:var(--rosa)">Empieza gratis, sin tarjeta</h2>
-    <p class="lead">El juego clásico es gratis. Si quieren papelitos con IA y paquetes temáticos, quien organiza compra un pase y todos juegan.</p>
+    <p class="lead">El juego clásico es gratis. Si quieren el Modo Parche y los paquetes temáticos, quien organiza compra un pase y todos juegan.</p>
     <div class="planes">
       <article class="gratis rv">
         <span class="sticker">¡Gratis para probar!</span>
@@ -535,17 +537,18 @@ footer a:hover{text-decoration:underline;text-decoration-thickness:3px;text-unde
           <li>Salas de 4 a 12 personas, de 2 a 4 equipos</li>
           <li>Hasta 3 pantallas auxiliares</li>
           <li>Papelitos escritos por ustedes, con teclado o a mano</li>
-          <li>Paquete temático de Navidad</li>
-          <li>Modo Parche con papelitos de ejemplo</li>
+          <li>Las tres rondas, con pasar, deshacer y pausa</li>
+          <li>Premiación con podio al final</li>
         </ul>
-        <a class="btn" href="https://jugar.papelitos.example.com/" style="width:100%">Jugar gratis</a>
+        <a class="btn" href="https://papelitos.tail5f8075.ts.net/" style="width:100%">Jugar gratis</a>
         <p class="fine">Sin tarjeta y sin descargar nada.</p>
       </article>
       <div class="pases rv">
         <h3 style="font-size:32px">Pase de anfitrión</h3>
-        <p>Lo compra quien organiza. En sus salas desbloquea los papelitos escritos por IA en Modo Parche y todos los paquetes temáticos.</p>
+        <p>Lo compra quien organiza. Desbloquea el Modo Parche, con papelitos escritos por IA, y todos los paquetes temáticos.</p>
         <div class="paqs" aria-label="Paquetes temáticos">
-          <span class="pap" style="--c:var(--menta);--r:-2deg">Navidad<em>gratis</em></span>
+          <span class="pap" style="--c:var(--menta);--r:-2deg">Navidad</span>
+          <span class="pap" style="--c:var(--rosa);--r:3deg">Modo Parche</span>
           <span class="pap" style="--c:var(--limon);--r:2deg">Novenas</span>
           <span class="pap" style="--c:var(--durazno);--r:-1deg">Colombia</span>
           <span class="pap" style="--c:var(--celeste);--r:2deg">Cine y series</span>
@@ -556,7 +559,7 @@ footer a:hover{text-decoration:underline;text-decoration-thickness:3px;text-unde
             <p class="precio">$5.900 <small>COP</small></p>
             <span class="dur">24 horas</span>
             <p class="x">Para la novena o la fiesta de esta noche.</p>
-            <a class="btn sm" href="https://jugar.papelitos.example.com/" style="--b:var(--menta)">Elegir</a>
+            <a class="btn sm" href="https://papelitos.tail5f8075.ts.net/" style="--b:var(--menta)">Elegir</a>
           </article>
           <article class="pase best">
             <span class="pill tag">Para las fiestas</span>
@@ -564,14 +567,14 @@ footer a:hover{text-decoration:underline;text-decoration-thickness:3px;text-unde
             <p class="precio">$14.900 <small>COP</small></p>
             <span class="dur">90 días</span>
             <p class="x">Novenas, Navidad, Año Nuevo y todo lo que venga.</p>
-            <a class="btn sm" href="https://jugar.papelitos.example.com/" style="--b:var(--limon)">Elegir</a>
+            <a class="btn sm" href="https://papelitos.tail5f8075.ts.net/" style="--b:var(--limon)">Elegir</a>
           </article>
           <article class="pase">
             <h3>Anual</h3>
             <p class="precio">$30.000 <small>COP</small></p>
             <span class="dur">1 año</span>
             <p class="x">Sale a $2.500 al mes. Para los que juegan seguido.</p>
-            <a class="btn sm" href="https://jugar.papelitos.example.com/" style="--b:var(--menta)">Elegir</a>
+            <a class="btn sm" href="https://papelitos.tail5f8075.ts.net/" style="--b:var(--menta)">Elegir</a>
           </article>
         </div>
         <p class="fine">Pago único. No se renueva solo. Los invitados nunca pagan.</p>
@@ -588,8 +591,8 @@ footer a:hover{text-decoration:underline;text-decoration-thickness:3px;text-unde
     <details><summary>¿Cuántas personas pueden jugar?</summary><p>En Salas, de 4 a 12 personas en 2 a 4 equipos. En Modo Parche, de 1 a 4 personas.</p></details>
     <details><summary>¿Necesito un televisor?</summary><p>No. Basta un celular. La tele, una tablet u otro celular se pueden unir como pantalla auxiliar para ver el tiempo y el marcador.</p></details>
     <details><summary>¿Alguien puede ver los papelitos antes de tiempo?</summary><p>No. Al guardar, el papelito se esconde. Solo lo ve quien actúa cuando le toca, y las pantallas auxiliares nunca reciben el texto.</p></details>
-    <details><summary>¿Es gratis de verdad?</summary><p>Sí. El modo clásico con salas es gratis. El pase de anfitrión es opcional: suma papelitos escritos por IA y paquetes temáticos.</p></details>
-    <details><summary>¿Sirve para la novena?</summary><p>Claro. El paquete de Navidad es gratis y el de Novenas viene con el pase de anfitrión.</p></details>
+    <details><summary>¿Es gratis de verdad?</summary><p>Sí. Jugar en salas con papelitos escritos por ustedes es gratis. El pase de anfitrión es opcional: suma el Modo Parche, con papelitos escritos por IA, y los paquetes temáticos.</p></details>
+    <details><summary>¿Sirve para la novena?</summary><p>Claro. Los paquetes de Navidad y Novenas vienen con el pase de anfitrión.</p></details>
   </div>
 </section>
 
@@ -600,7 +603,7 @@ footer a:hover{text-decoration:underline;text-decoration-thickness:3px;text-unde
   <div class="wrap" style="position:relative">
     <h2 class="h2" id="h-final">¿Quién arma la partida esta noche?</h2>
     <p class="lead">Abre Papelitos, crea una sala y pásale el celular al primero que actúa.</p>
-    <a class="btn" href="https://jugar.papelitos.example.com/">¡Crear sala gratis!</a>
+    <a class="btn" href="https://papelitos.tail5f8075.ts.net/">¡Crear sala gratis!</a>
   </div>
 </section>
 
@@ -614,7 +617,7 @@ footer a:hover{text-decoration:underline;text-decoration-thickness:3px;text-unde
     </div>
     <nav aria-label="Secciones">
       <h2>El juego</h2>
-      <ul><li><a href="#como">Cómo se juega</a></li><li><a href="#salas">Salas</a></li><li><a href="#parche">Modo Parche</a></li><li><a href="#precios">Precios</a></li><li><a href="https://jugar.papelitos.example.com/">Jugar ahora</a></li></ul>
+      <ul><li><a href="#como">Cómo se juega</a></li><li><a href="#salas">Salas</a></li><li><a href="#parche">Modo Parche</a></li><li><a href="#precios">Precios</a></li><li><a href="https://papelitos.tail5f8075.ts.net/">Jugar ahora</a></li></ul>
     </nav>
     <div>
       <h2>Hablemos</h2>
