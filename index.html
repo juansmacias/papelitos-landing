@@ -34,14 +34,14 @@
 <link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Organization","@id":"https://papelitos.estudiomatsu.com/#org","name":"Juegos Matsu","url":"https://papelitos.estudiomatsu.com/","address":{"@type":"PostalAddress","addressLocality":"Bogotá","addressCountry":"CO"},"sameAs":["https://www.linkedin.com/in/juansmacias"]},
+{"@type":"Organization","@id":"https://papelitos.estudiomatsu.com/#org","name":"Estudio Matsu","url":"https://papelitos.estudiomatsu.com/","address":{"@type":"PostalAddress","addressLocality":"Bogotá","addressCountry":"CO"},"sameAs":["https://www.linkedin.com/in/juansmacias"]},
 {"@type":"WebSite","@id":"https://papelitos.estudiomatsu.com/#web","url":"https://papelitos.estudiomatsu.com/","name":"Papelitos","inLanguage":"es-CO","publisher":{"@id":"https://papelitos.estudiomatsu.com/#org"}},
 {"@type":["VideoGame","WebApplication"],"name":"Papelitos","url":"https://papelitos.tail5f8075.ts.net/","description":"Juego de adivinar en tres rondas (hablar, una palabra y mímica) para 4 a 12 personas en equipos, o de 1 a 4 en Modo Parche con papelitos escritos por IA.","inLanguage":"es","genre":["Juego de fiesta","Mímica","Juego familiar"],"applicationCategory":"GameApplication","operatingSystem":"Web, Android, iOS","playMode":"MultiPlayer","numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":12},"publisher":{"@id":"https://papelitos.estudiomatsu.com/#org"},
 "offers":[
 {"@type":"Offer","name":"Clásico","price":"0","priceCurrency":"COP"},
-{"@type":"Offer","name":"Pase de una noche","price":"5900","priceCurrency":"COP"},
-{"@type":"Offer","name":"Pase de temporada","price":"14900","priceCurrency":"COP"},
-{"@type":"Offer","name":"Pase anual","price":"30000","priceCurrency":"COP"}]},
+{"@type":"Offer","name":"Pase de una noche","url":"https://papelitos.tail5f8075.ts.net/pase","price":"5900","priceCurrency":"COP"},
+{"@type":"Offer","name":"Pase de temporada","url":"https://papelitos.tail5f8075.ts.net/pase","price":"14900","priceCurrency":"COP"},
+{"@type":"Offer","name":"Pase anual","url":"https://papelitos.tail5f8075.ts.net/pase","price":"30000","priceCurrency":"COP"}]},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"¿Hay que descargar una app?","acceptedAnswer":{"@type":"Answer","text":"No. Papelitos se abre en el navegador del celular. Si quieren, lo pueden agregar a la pantalla de inicio."}},
 {"@type":"Question","name":"¿Cuántas personas pueden jugar?","acceptedAnswer":{"@type":"Answer","text":"En Salas, de 4 a 12 personas en 2 a 4 equipos. En Modo Parche, de 1 a 4 personas."}},
@@ -202,13 +202,13 @@ img,svg{display:block;max-width:100%}
 .form label{display:block;font-weight:800;font-size:14px;margin-bottom:6px}
 .inp{border-bottom:3px solid var(--ink);padding:6px 0 8px;font:400 clamp(20px,2.4vw,26px)/1.2 var(--fd);margin-bottom:18px;white-space:nowrap;overflow:hidden}
 .type{display:inline-block;overflow:hidden;vertical-align:bottom;max-width:0;animation:type 8s steps(22,end) infinite;border-right:3px solid var(--ink)}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);border:3px solid var(--ink);border-radius:14px;overflow:hidden;margin-bottom:22px}
-.seg span{text-align:center;padding:9px 4px;font-weight:800;border-left:3px solid var(--ink)}
+.seg{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:3px solid var(--ink);border-radius:14px;overflow:hidden;margin-bottom:22px}
+.seg span{text-align:center;padding:9px 4px;font-weight:800;background:var(--papel);min-width:0;border-left:3px solid var(--ink)}
 .seg span:first-child{border-left:0}
-.seg .on{background:var(--lavanda)}
-.mazo{position:relative;height:150px;margin:6px 0 10px}
+.seg span.on{background:var(--lavanda)}
+.mazo{position:relative;height:150px;margin:6px 0 10px;z-index:0}
 .back{position:absolute;left:calc(50% - 70px + var(--i)*4px);top:calc(18px - var(--i)*3px);width:140px;height:96px;border:3px solid var(--ink);border-radius:14px 20px 12px 18px;background:repeating-linear-gradient(45deg,var(--lavanda) 0 10px,var(--rosa) 10px 20px);box-shadow:4px 5px 0 var(--ink);display:grid;place-items:center;font:400 36px/1 var(--fd);color:var(--papel);text-shadow:2px 2px 0 var(--ink);animation:deal 8s cubic-bezier(.2,1.3,.5,1) infinite both;animation-delay:calc(var(--i)*.28s)}
-.ia{display:block;text-align:center}
+.ia{display:block;text-align:center;white-space:normal;position:relative;z-index:1}
 .cats{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .cats .pap{font-size:20px;box-shadow:4px 5px 0 var(--ink)}
 .nota{margin-top:22px;padding:14px 18px;border:3px dashed var(--ink);border-radius:16px;background:color-mix(in srgb,var(--papel) 70%,transparent);font-size:16px}
@@ -308,12 +308,13 @@ footer a:hover{text-decoration:underline;text-decoration-thickness:3px;text-unde
 @keyframes fin{0%,87%{opacity:0;transform:scale(1.2)}89%,98%{opacity:1;transform:none}100%{opacity:0}}
 @keyframes con{0%{background:transparent;border-style:dashed}40%,100%{background:#2bb673;border-style:solid}}
 @keyframes type{0%{max-width:0}45%,85%{max-width:100%}100%{max-width:0}}
-@keyframes deal{0%,30%{opacity:0;transform:translate(-160px,-90px) rotate(-40deg)}45%,90%{opacity:1;transform:rotate(calc(var(--i)*2deg - 5deg))}100%{opacity:0;transform:translate(160px,-30px) rotate(30deg)}}
+@keyframes deal{0%,30%{opacity:0;transform:translate(-140px,12px) rotate(-30deg)}45%,90%{opacity:1;transform:rotate(calc(var(--i)*2deg - 5deg))}100%{opacity:0;transform:translate(140px,12px) rotate(30deg)}}
 @keyframes fall{to{transform:translateY(900px) rotate(720deg)}}
 @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.15)}}
 
 @media(max-width:960px){
-  .demo .wrap,.split,.planes{grid-template-columns:1fr}
+  .demo .wrap,.split,.parche .split,.planes{grid-template-columns:1fr}
+  .parche .form{max-width:460px;width:100%;margin-inline:auto}
   .cards3{grid-template-columns:1fr;max-width:520px;margin-inline:auto}
   .tres{grid-template-columns:1fr}
   .pasos{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -323,6 +324,9 @@ footer a:hover{text-decoration:underline;text-decoration-thickness:3px;text-unde
   .feats{grid-template-columns:1fr}
   .ctas .btn{width:100%}
   .sticker{right:6px}
+  .form{padding:18px 16px;rotate:-1deg}.seg span{font-size:14px;padding:8px 2px}
+  .mazo{height:128px}.back{width:116px;height:80px;left:calc(50% - 58px + var(--i)*3px);font-size:30px}
+  .ia{font-size:14px;padding:6px 12px}
   .below{grid-template-columns:42% minmax(0,1fr);gap:12px}.scrs{font-size:13px}.sc div{font-size:17px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -559,7 +563,7 @@ footer a:hover{text-decoration:underline;text-decoration-thickness:3px;text-unde
             <p class="precio">$5.900 <small>COP</small></p>
             <span class="dur">24 horas</span>
             <p class="x">Para la novena o la fiesta de esta noche.</p>
-            <a class="btn sm" href="https://papelitos.tail5f8075.ts.net/" style="--b:var(--menta)">Elegir</a>
+            <a class="btn sm" href="https://papelitos.tail5f8075.ts.net/pase" style="--b:var(--menta)">Elegir</a>
           </article>
           <article class="pase best">
             <span class="pill tag">Para las fiestas</span>
@@ -567,14 +571,14 @@ footer a:hover{text-decoration:underline;text-decoration-thickness:3px;text-unde
             <p class="precio">$14.900 <small>COP</small></p>
             <span class="dur">90 días</span>
             <p class="x">Novenas, Navidad, Año Nuevo y todo lo que venga.</p>
-            <a class="btn sm" href="https://papelitos.tail5f8075.ts.net/" style="--b:var(--limon)">Elegir</a>
+            <a class="btn sm" href="https://papelitos.tail5f8075.ts.net/pase" style="--b:var(--limon)">Elegir</a>
           </article>
           <article class="pase">
             <h3>Anual</h3>
             <p class="precio">$30.000 <small>COP</small></p>
             <span class="dur">1 año</span>
             <p class="x">Sale a $2.500 al mes. Para los que juegan seguido.</p>
-            <a class="btn sm" href="https://papelitos.tail5f8075.ts.net/" style="--b:var(--menta)">Elegir</a>
+            <a class="btn sm" href="https://papelitos.tail5f8075.ts.net/pase" style="--b:var(--menta)">Elegir</a>
           </article>
         </div>
         <p class="fine">Pago único. No se renueva solo. Los invitados nunca pagan.</p>
@@ -630,7 +634,7 @@ footer a:hover{text-decoration:underline;text-decoration-thickness:3px;text-unde
       <p style="margin-top:14px">Bogotá, Colombia</p>
     </div>
     <div class="amor">
-      <strong>Hecho con amor por Juegos Matsu <svg viewBox="0 0 32 32" aria-label="amor" role="img"><path d="M16 28S3 20.5 3 11.5A6.8 6.8 0 0 1 16 8a6.8 6.8 0 0 1 13 3.5C29 20.5 16 28 16 28z" fill="#ff9ec4" stroke="#fff6e5" stroke-width="2.5" stroke-linejoin="round"/></svg></strong>
+      <strong>Hecho con amor por Estudio Matsu <svg viewBox="0 0 32 32" aria-label="amor" role="img"><path d="M16 28S3 20.5 3 11.5A6.8 6.8 0 0 1 16 8a6.8 6.8 0 0 1 13 3.5C29 20.5 16 28 16 28z" fill="#ff9ec4" stroke="#fff6e5" stroke-width="2.5" stroke-linejoin="round"/></svg></strong>
       <span>© 2026 Papelitos</span>
     </div>
   </div>
